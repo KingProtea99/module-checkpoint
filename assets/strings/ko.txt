@@ -1,0 +1,8 @@
+# Checkpoint module text (Korean). Read under the project's assets/strings/ko.txt: a project line with the same key wins.
+@format strings 1
+checkpoint.progress = 체크포인트
+checkpoint.returnsLeft = 남은 부활
+checkpoint.reached = 체크포인트 도달
+checkpoint.finished = 마지막 체크포인트 도달
+checkpoint.returning = 다시 시작까지
+checkpoint.out = 남은 부활이 없습니다

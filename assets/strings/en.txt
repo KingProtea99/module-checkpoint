@@ -1,0 +1,8 @@
+# Checkpoint module text. Read under the project's assets/strings/en.txt: a project line with the same key wins.
+@format strings 1
+checkpoint.progress = Checkpoints
+checkpoint.returnsLeft = Returns left
+checkpoint.reached = Checkpoint reached
+checkpoint.finished = Last checkpoint reached
+checkpoint.returning = You return in
+checkpoint.out = No returns left

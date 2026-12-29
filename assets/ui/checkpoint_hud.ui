@@ -1,0 +1,161 @@
+# MealKit UI (hand-written): progress at the top left, "Checkpoint reached" at the top, the wait for the return in the middle (checkpoint module).
+#   use checkpoint modules/checkpoint/ui/checkpoint_hud.ui
+# View model: checkpoint::CheckpointVm (modules/checkpoint/view/CheckpointView.h). Text: modules/checkpoint/strings (a project line with the same
+# key wins).
+@format ui 1
+board checkpoint_hud 1920 1080
+  frame progress
+    pos 40 40
+    size 320 hug
+    constraints left top
+    visible course
+    layout column
+    gap 10
+    padding 16 20
+    fill #000000C8
+    radius 12
+    frame head
+      size fill hug
+      layout row
+      align center
+      gap 12
+      text label
+        size fill hug
+        key checkpoint.progress
+        fontSize 22
+        color #FFFFFFD8
+      end
+      text amount
+        content {progress}
+        fontSize 24
+        color #FFFFFF
+      end
+    end
+    frame bar
+      size fill 10
+      fill #FFFFFF30
+      radius 5
+      clip
+      frame done
+        size fill fill
+        widthRatio ratio
+        fill #8EE59B
+        radius 5
+      end
+    end
+    frame returns
+      size fill hug
+      layout row
+      align center
+      gap 12
+      visible limited
+      text label
+        size fill hug
+        key checkpoint.returnsLeft
+        fontSize 22
+        color #FFFFFFD8
+      end
+      text amount
+        content {returnsLeft}
+        fontSize 24
+        color #FFD27A
+      end
+    end
+  end
+  frame reached
+    pos 660 150
+    size 600 hug
+    constraints center top
+    visible reached
+    layout column
+    align center
+    gap 6
+    padding 18 28
+    fill #000000C8
+    radius 12
+    text title
+      size fill hug
+      key checkpoint.reached
+      fontSize 34
+      color #8EE59B
+      textAlign center
+    end
+    text name
+      size fill hug
+      content {name}
+      fontSize 24
+      color #FFFFFF
+      textAlign center
+    end
+  end
+  frame finished
+    pos 660 150
+    size 600 hug
+    constraints center top
+    visible finished
+    layout column
+    align center
+    gap 6
+    padding 18 28
+    fill #000000C8
+    radius 12
+    text title
+      size fill hug
+      key checkpoint.finished
+      fontSize 34
+      color #FFD27A
+      textAlign center
+    end
+    text name
+      size fill hug
+      content {name}
+      fontSize 24
+      color #FFFFFF
+      textAlign center
+    end
+  end
+  frame returning
+    pos 760 480
+    size 400 hug
+    constraints center center
+    visible returning
+    layout column
+    align center
+    gap 4
+    padding 20 28
+    fill #000000C8
+    radius 12
+    text label
+      size fill hug
+      key checkpoint.returning
+      fontSize 26
+      color #FFFFFFD8
+      textAlign center
+    end
+    text time
+      size fill hug
+      content {time}
+      fontSize 64
+      color #FFFFFF
+      textAlign center
+    end
+  end
+  frame out
+    pos 660 480
+    size 600 hug
+    constraints center center
+    visible out
+    layout column
+    align center
+    padding 24 28
+    fill #000000C8
+    radius 12
+    text label
+      size fill hug
+      key checkpoint.out
+      fontSize 34
+      color #FF8A7A
+      textAlign center
+    end
+  end
+end
