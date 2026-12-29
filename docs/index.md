@@ -13,7 +13,7 @@ Laps around a track are something else: see the engine's racing sample.
 
 ## In the editor
 
-[Modules] &gt; checkpoint &gt; **Demo**, once the project's game code is built. Run a small course with two others, fall into the gaps and come back. Try the wait, the protection, a limit of returns and points for the whole team. The window ends with the code a game needs for it.
+[Modules] > checkpoint > **Demo**, once the project's game code is built. Run a small course with two others, fall into the gaps and come back. Try the wait, the protection, a limit of returns and points for the whole team. The window ends with the code a game needs for it.
 
 ![The checkpoint demo](images/demo.png)
 
@@ -78,10 +78,11 @@ if (checkpoint::fallen(t, position)) checkpoint::fall(slot.run, t, tick);
 if (checkpoint::step(slot.run, t, tick)) {
     const checkpoint::Place place = checkpoint::where(world.course, slot.run, player, position);
     if (place.found) teleport(world, player, place.position, place.facing);
+    else respawn(world, player); // no checkpoint reached and no number 0 in the level: your own spawn point
 }
 ```
 
-`nearby` finds the checkpoint within 2 m. `reach` returns whether that was new (`First`), an earlier point taken again (`Again`) or nothing. Call `fall` also where a player dies. `teleport` is your game's: move the player in the same tick, or the player is still below the fall height in the next one.
+`nearby` finds the checkpoint within 2 m. `reach` returns whether that was new (`First`), an earlier point taken again (`Again`) or nothing. Call `fall` also where a player dies. `teleport` and `respawn` are your game's: move the player in the same tick, or the player is still below the fall height in the next one.
 
 ## Designer surface
 
@@ -197,6 +198,7 @@ systems.step(state.parts, state.tick);
 checkpoint::forEachReturned(systems, state.parts, "Pawn", [&](u32 slot, const checkpoint::Run& run) {
     const checkpoint::Place place = checkpoint::where(course, run, slot, positionOf(slot));
     if (place.found) teleport(slot, place.position, place.facing);
+    else respawn(slot); // your own spawn point: nothing reached yet, and the level has no checkpoint 0
 });
 ```
 
@@ -225,7 +227,7 @@ if (const checkpoint::Run* run = checkpoint::runOf(state.parts, "Pawn", slot))
     checkpoint::fill(vm, *run, world.course, state.tick, ctx.strings);
 ```
 
-Put `use checkpoint modules/checkpoint/ui/checkpoint_hud.ui` in your HUD, or copy the file to change its look. It shows the progress (3 / 8), "Checkpoint reached" with the point's name for 2.5 seconds, the seconds until the return, and the returns left when they are limited. The words are in `assets/strings` in English and Korean; a line with the same key in your project wins.
+Put `use checkpoint modules/checkpoint/ui/checkpoint_hud.ui` in your HUD, or copy the file to change its look. It shows the progress (3 / 8), "Checkpoint reached" with the point's name for 2.5 seconds (the one that was touched; a run everyone shares shows no name when points with the same number have different ones), the seconds until the return, and the returns left when they are limited. The words are in `assets/strings` in English and Korean; a line with the same key in your project wins.
 
 ## Saving
 

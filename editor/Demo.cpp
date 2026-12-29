@@ -7,6 +7,9 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
+#include <string>
+#include <vector>
 
 namespace {
 
@@ -249,5 +252,6 @@ MEALKIT_MODULE_DEMO(checkpoint_demo, "checkpoint", "Run a course, fall into a ga
               "if (checkpoint::step(slot.run, t, tick)) {\n"
               "    const checkpoint::Place place = checkpoint::where(course, slot.run, playerIndex, position);\n"
               "    if (place.found) teleport(slot, place.position, place.facing);\n"
+              "    else respawn(slot);                                           // your own spawn point: the level has no checkpoint 0\n"
               "}");
 }

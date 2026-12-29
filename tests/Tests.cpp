@@ -99,7 +99,7 @@ static void courses() {
     errors.clear();
     CHECK(!build(course, {point(2, {})}, errors) && errors.size() == 1 && errors[0] == "checkpoint 2: there is no checkpoint 1 before it");
     errors.clear();
-    CHECK(!build(course, {point(kEnd, {}), point(1, {})}, errors) && errors.size() == 1);
+    CHECK(!build(course, {point(kEnd, {}), point(1, {}), point(kEnd, {})}, errors) && errors.size() == 1 && errors[0] == "checkpoint 4294967295: there is no checkpoint 2 before it");
     // Alternatives may share a name; a rotation without a length looks ahead
     errors.clear();
     Point flat = point(1, {}, "gate");
@@ -719,6 +719,21 @@ static void view() {
     fall(run, t, 500), back(run, t, 501), fall(run, t, 502);
     fill(vm, run, course, 502, strings);
     CHECK(vm.out && !vm.returning && vm.returnsLeft == "0" && vm.time == "0");
+
+    // Of points with the same number the name of the one that was touched, and no name while that isn't known
+    Course ways;
+    CHECK(build(ways, {point(1, {0, 0, 0}, "Bridge"), point(1, {0, 0, 50}, "Tunnel"), point(2, {9, 0, 0}, "Gate"), point(2, {9, 0, 50}, "Gate")}, errors));
+    Run way;
+    follow(way, ways, {0, 0, 49});
+    reach(way, t, 1, 600);
+    fill(vm, way, ways, 600, strings, 50);
+    CHECK(vm.reached && vm.name.empty());
+    follow(way, ways, {0, 0, 49});
+    fill(vm, way, ways, 601, strings, 50);
+    CHECK(vm.reached && vm.name == "Tunnel");
+    reach(way, t, 2, 610);
+    fill(vm, way, ways, 610, strings, 50);
+    CHECK(vm.finished && way.which == kNone && vm.name == "Gate");
 
     // A loaded run shows no notice
     load(run, course, save(run, course));

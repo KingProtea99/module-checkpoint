@@ -7,7 +7,7 @@ title Checkpoints
 summary Respawn points reached in order, and the way back to them after a fall
 category world
 features Points placed in the level | For each player or the whole team | Return after a wait, then protection | Limited returns | Progress and "Checkpoint reached"
-summary.ko 순서대로 도달하는 부활 지점과 떨어진 뒤 돌아오는 길
+summary.ko 순서대로 지나는 체크포인트와 떨어졌을 때의 부활
 features.ko 레벨에 배치하는 지점 | 플레이어마다 또는 팀 전체로 | 잠시 뒤 부활하고 잠깐 보호 | 부활 횟수 제한 | 진행도와 "체크포인트 도달" 알림
 tags gameplay respawn savepoint platformer coop ui
 icon map

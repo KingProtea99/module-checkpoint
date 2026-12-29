@@ -40,9 +40,18 @@ inline void fill(CheckpointVm& vm, const Run& run, const Course& course, u32 tic
     const bool notice = run.at > 0 && run.reachedTick > 0 && tick - run.reachedTick < noticeTicks; // a loaded run has no reachedTick
     vm.finished = notice && run.at == run.last;
     vm.reached = notice && !vm.finished;
-    vm.name.clear();
-    for (const Point& p : course.points)
-        if (notice && p.number == run.at && vm.name.empty()) vm.name.assign(textOf(strings, p.name));
+    // Which of several points with the number it was is known a tick later (follow), and never for a run everyone shares: until then
+    // only a name they all have is shown
+    const Point* shown = nullptr;
+    bool sure = true;
+    for (u32 i = 0; notice && i < course.points.size(); ++i) {
+        const Point& p = course.points[i];
+        if (p.number != run.at) continue;
+        sure = i == run.which || !shown || (sure && p.name == shown->name);
+        if (i == run.which || !shown) shown = &p;
+        if (i == run.which) break;
+    }
+    vm.name.assign(shown && sure ? textOf(strings, shown->name) : std::string_view());
     vm.returning = run.status == Status::Returning;
     const u32 rate = mealkit::reflect::tickRate();
     vm.time = std::to_string((static_cast<u64>(remaining(run, tick)) + rate - 1) / rate); // rounded up: 0 only when it is over

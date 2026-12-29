@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <string>
+#include <utility>
 #include <vector>
 
 // Checkpoints (docs/index.md): points of a level in order, how far someone got, and the way back after a fall.
@@ -64,7 +65,7 @@ inline bool build(Course& course, std::vector<Point> points, std::vector<std::st
     u32 last = 0;
     for (size_t i = 0; i < points.size(); ++i) {
         Point& p = points[i];
-        if (p.number > last + 1) errors.push_back(called(p) + ": there is no checkpoint " + std::to_string(last + 1) + " before it");
+        if (p.number - last > 1) errors.push_back(called(p) + ": there is no checkpoint " + std::to_string(last + 1) + " before it");
         last = p.number;
         // x - x is 0 for every number that is one
         const f32 sum = (p.position.x - p.position.x) + (p.position.y - p.position.y) + (p.position.z - p.position.z);
