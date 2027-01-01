@@ -270,4 +270,5 @@ Only the furthest point is kept, not the falls. A point with a name is found aga
 
 ## Version history
 
+- 0.1.1: the game text in Japanese, Chinese (Simplified and Traditional), Spanish, French, German and Brazilian Portuguese (machine translated)
 - 0.1.0: first version
