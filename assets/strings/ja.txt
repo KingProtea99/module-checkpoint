@@ -1,0 +1,7 @@
+@format strings 1
+checkpoint.progress = チェックポイント
+checkpoint.returnsLeft = 残り復帰回数
+checkpoint.reached = チェックポイント到達
+checkpoint.finished = 最後のチェックポイントに到達
+checkpoint.returning = 復帰まで
+checkpoint.out = 復帰回数が残っていません

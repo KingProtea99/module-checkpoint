@@ -1,0 +1,7 @@
+@format strings 1
+checkpoint.progress = Points de contrôle
+checkpoint.returnsLeft = Réapparitions restantes
+checkpoint.reached = Point de contrôle atteint
+checkpoint.finished = Dernier point de contrôle atteint
+checkpoint.returning = Retour dans
+checkpoint.out = Plus de réapparitions

@@ -1,0 +1,7 @@
+@format strings 1
+checkpoint.progress = 检查点
+checkpoint.returnsLeft = 剩余复活次数
+checkpoint.reached = 已到达检查点
+checkpoint.finished = 已到达最后一个检查点
+checkpoint.returning = 距离复活
+checkpoint.out = 复活次数已用完
