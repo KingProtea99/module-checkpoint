@@ -1,0 +1,7 @@
+@format strings 1
+checkpoint.progress = 檢查點
+checkpoint.returnsLeft = 剩餘復活次數
+checkpoint.reached = 已抵達檢查點
+checkpoint.finished = 已抵達最後一個檢查點
+checkpoint.returning = 復活倒數
+checkpoint.out = 沒有復活次數了
